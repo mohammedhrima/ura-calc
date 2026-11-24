@@ -1,0 +1,7 @@
+enum Kind: END, NUMBER, ADD, SUB, MUL, DIV, LPAREN, RPAREN
+
+struct Token:
+    kind Kind
+    value i32
+
+struct Node:
