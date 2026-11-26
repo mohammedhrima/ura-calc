@@ -5,3 +5,10 @@ struct Token:
     value i32
 
 struct Node:
+    token Token
+    left i32
+    right i32
+
+fn is_digit(c char) bool:
+    return c >= '0' and c <= '9'
+
