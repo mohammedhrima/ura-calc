@@ -12,3 +12,10 @@ struct Node:
 fn is_digit(c char) bool:
     return c >= '0' and c <= '9'
 
+fn lex(src String) Array<Token>:
+    toks Array<Token>
+    i i32 = 0
+    while i < src.len():
+        c char = src[i]
+        t Token
+        if c == ' ':
