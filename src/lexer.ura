@@ -19,3 +19,10 @@ fn lex(src String) Array<Token>:
         c char = src[i]
         t Token
         if c == ' ':
+            i += 1
+            continue
+        if is_digit(c):
+            t.kind = Kind::NUMBER
+            while i < src.len() and is_digit(src[i]):
+                t.value = t.value * 10 + ((src[i] as i32) - 48)
+                i += 1
