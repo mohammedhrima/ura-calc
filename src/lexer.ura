@@ -33,3 +33,10 @@ fn lex(src String) Array<Token>:
             case '-': t.kind = Kind::SUB
             case '*': t.kind = Kind::MUL
             case '/': t.kind = Kind::DIV
+            case '(': t.kind = Kind::LPAREN
+            case ')': t.kind = Kind::RPAREN
+        toks.push(t)
+        i += 1
+    return toks
+
+fn sign(kind Kind) String:
