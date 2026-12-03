@@ -40,3 +40,10 @@ fn lex(src String) Array<Token>:
     return toks
 
 fn sign(kind Kind) String:
+    match kind:
+        case Kind::ADD: return "+"
+        case Kind::SUB: return "-"
+        case Kind::MUL: return "*"
+        case Kind::DIV: return "/"
+    return "?"
+
