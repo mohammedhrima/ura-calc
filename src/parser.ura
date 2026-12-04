@@ -1,0 +1,12 @@
+struct Parser:
+    toks Array<Token>
+    pos i32
+    nodes Array<Node>
+
+    fn peek() Kind:
+        if self.pos < self.toks.len():
+            return self.toks[self.pos].kind
+        return Kind::END
+
+    fn add(token Token, left i32, right i32) i32:
+        self.nodes.push({token: token, left: left, right: right})
