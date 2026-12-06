@@ -10,3 +10,14 @@ struct Parser:
 
     fn add(token Token, left i32, right i32) i32:
         self.nodes.push({token: token, left: left, right: right})
+        return self.nodes.len() - 1
+
+    fn factor() i32:
+        t Token = self.toks[self.pos]
+        self.pos += 1
+        if t.kind == Kind::LPAREN:
+            inner i32 = self.expr()
+            self.pos += 1
+            return inner
+        return self.add(t, -1, -1)
+
