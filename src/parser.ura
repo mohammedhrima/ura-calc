@@ -21,3 +21,15 @@ struct Parser:
             return inner
         return self.add(t, -1, -1)
 
+    fn term() i32:
+        left i32 = self.factor()
+        while self.peek() == Kind::MUL or self.peek() == Kind::DIV:
+            t Token = self.toks[self.pos]
+            self.pos += 1
+            right i32 = self.factor()
+            left = self.add(t, left, right)
+        return left
+
+    fn expr() i32:
+        left i32 = self.term()
+        while self.peek() == Kind::ADD or self.peek() == Kind::SUB:
