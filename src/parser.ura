@@ -33,3 +33,14 @@ struct Parser:
     fn expr() i32:
         left i32 = self.term()
         while self.peek() == Kind::ADD or self.peek() == Kind::SUB:
+            t Token = self.toks[self.pos]
+            self.pos += 1
+            right i32 = self.term()
+            left = self.add(t, left, right)
+        return left
+
+    fn label(i i32) String:
+        n Node = self.nodes[i]
+        if n.token.kind == Kind::NUMBER:
+            return String::create(n.token.value)
+        return $"op: {sign(n.token.kind)}"
