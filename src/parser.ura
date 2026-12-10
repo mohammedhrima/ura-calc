@@ -44,3 +44,15 @@ struct Parser:
         if n.token.kind == Kind::NUMBER:
             return String::create(n.token.value)
         return $"op: {sign(n.token.kind)}"
+
+    fn show(i i32, pre String, last bool):
+        branch String = "├─ "
+        more String = "│  "
+        if last:
+            branch = "└─ "
+            more = "   "
+        io::out($"{pre}{branch}{self.label(i)}\n")
+        n Node = self.nodes[i]
+        kid String = pre + more
+        if n.left >= 0:
+            self.show(n.left, kid, n.right < 0)
