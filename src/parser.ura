@@ -56,3 +56,14 @@ struct Parser:
         kid String = pre + more
         if n.left >= 0:
             self.show(n.left, kid, n.right < 0)
+        if n.right >= 0:
+            self.show(n.right, kid, True)
+
+    fn eval(i i32) Promise<i32>:
+        n Node = self.nodes[i]
+        match n.token.kind:
+            case Kind::NUMBER: return Promise::ok(n.token.value)
+            case Kind::ADD:
+                match self.eval(n.left):
+                    case fail(e): return Promise::fail(e)
+                    case pending(): return Promise::pending()
