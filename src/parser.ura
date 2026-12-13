@@ -67,3 +67,15 @@ struct Parser:
                 match self.eval(n.left):
                     case fail(e): return Promise::fail(e)
                     case pending(): return Promise::pending()
+                    case ok(a):
+                        match self.eval(n.right):
+                            case fail(e): return Promise::fail(e)
+                            case pending(): return Promise::pending()
+                            case ok(b): return Promise::ok(a + b)
+            case Kind::SUB:
+                match self.eval(n.left):
+                    case fail(e): return Promise::fail(e)
+                    case pending(): return Promise::pending()
+                    case ok(a):
+                        match self.eval(n.right):
+                            case fail(e): return Promise::fail(e)
