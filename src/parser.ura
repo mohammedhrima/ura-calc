@@ -90,3 +90,15 @@ struct Parser:
                             case fail(e): return Promise::fail(e)
                             case pending(): return Promise::pending()
                             case ok(b): return Promise::ok(a * b)
+            case Kind::DIV:
+                match self.eval(n.right):
+                    case fail(e): return Promise::fail(e)
+                    case pending(): return Promise::pending()
+                    case ok(d):
+                        if d == 0:
+                            return Promise::fail("division by zero")
+                        match self.eval(n.left):
+                            case fail(e): return Promise::fail(e)
+                            case pending(): return Promise::pending()
+                            case ok(a): return Promise::ok(a / d)
+        return Promise::ok(0)
