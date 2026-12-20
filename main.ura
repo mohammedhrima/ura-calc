@@ -44,7 +44,6 @@ fn main() i32:
             case fail(e):
                 io::out($"│ error: {e}\n")
             case pending():
-            case ok(_):
         io::out("─────────────────────────────\n")
         io::out("> ")
         line = io::readline()

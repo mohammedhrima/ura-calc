@@ -67,38 +67,26 @@ struct Parser:
         left i32
         right i32
         if n.token.kind == Kind::DIV:
-            match self.eval(n.right):
-                case fail(e):
-                    return Promise::fail(e)
-                case pending():
-                    return Promise::pending()
-                case ok(got):
-                    right = got
+            right = match self.eval(n.right):
+                    case fail(e):   return Promise::fail(e)
+                    case pending(): return Promise::pending()
+                    case ok(got):   got
             if right == 0:
                 return Promise::fail("division by zero")
-            match self.eval(n.left):
-                case fail(e):
-                    return Promise::fail(e)
-                case pending():
-                    return Promise::pending()
-                case ok(got):
-                    left = got
+            left = match self.eval(n.left):
+                   case fail(e):   return Promise::fail(e)
+                   case pending(): return Promise::pending()
+                   case ok(got):   got
             return Promise::ok(left / right)
 
-        match self.eval(n.left):
-            case fail(e):
-                return Promise::fail(e)
-            case pending():
-                return Promise::pending()
-            case ok(got):
-                left = got
-        match self.eval(n.right):
-            case fail(e):
-                return Promise::fail(e)
-            case pending():
-                return Promise::pending()
-            case ok(got):
-                right = got
+        left = match self.eval(n.left):
+               case fail(e):   return Promise::fail(e)
+               case pending(): return Promise::pending()
+               case ok(got):   got
+        right = match self.eval(n.right):
+                case fail(e):   return Promise::fail(e)
+                case pending(): return Promise::pending()
+                case ok(got):   got
         if n.token.kind == Kind::ADD:
             return Promise::ok(left + right)
         if n.token.kind == Kind::SUB:
