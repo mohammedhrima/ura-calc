@@ -6,7 +6,8 @@ fn calc(text String) Promise<i32>:
     io::out($"┌ calculate  {text}\n")
     io::out($"│ ast\n")
     pool Heap = Heap::arena(4096)
-    @heap pool
+    result Promise<i32>
+    @heap pool:
     p Parser = {toks: lex(text)}
     p.nodes.reserve(64)
     root i32 = p.expr()
@@ -17,11 +18,15 @@ fn calc(text String) Promise<i32>:
     if n.right >= 0:
         p.show(n.right, "│ ", True)
     match p.eval(root):
-        case fail(e): return Promise::fail(e)
-        case pending(): return Promise::pending()
+        case fail(e):
+            result = Promise::fail(e)
+        case pending():
+            result = Promise::pending()
         case ok(value):
             io::out($"└ result: {value}\n")
-            return Promise::ok(value)
+            result = Promise::ok(value)
+    @end
+    return result
 
 fn main() i32:
     io::out("┌─────────────────────────────┐\n")
@@ -30,10 +35,10 @@ fn main() i32:
     io::out("│  empty line closes the page │\n")
     io::out("└─────────────────────────────┘\n")
     io::out("> ")
-    line String = io::input()
-    while not line.is_empty():
+    line String = io::readline()
+    while not line.isEmpty():
         trimmed String = line.trim()
-        if trimmed.is_empty():
+        if trimmed.isEmpty():
             break
         match calc(trimmed):
             case fail(e):
@@ -42,5 +47,5 @@ fn main() i32:
             case ok(_):
         io::out("─────────────────────────────\n")
         io::out("> ")
-        line = io::input()
+        line = io::readline()
     return 0
