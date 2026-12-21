@@ -42,7 +42,7 @@ struct Parser:
     fn label(i i32) String:
         n Node = self.nodes[i]
         if n.token.kind == Kind::NUMBER:
-            return String::create(n.token.value)
+            return String::new(n.token.value)
         return $"op: {sign(n.token.kind)}"
 
     fn show(i i32, pre String, last bool):
